@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human Anatomy 3D</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #071522;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px 7%;
+  background: #102638;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h2 {
+  color: #35d5ff;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+.hero {
+  text-align: center;
+  padding: 45px 15px 25px;
+}
+
+.hero h1 {
+  font-size: 36px;
+  color: #35d5ff;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: #b7cbd8;
+  line-height: 1.7;
+}
+
+.container {
+  width: 90%;
+  margin: auto;
+  padding: 25px 0 50px;
+}
+
+.section-title {
+  margin: 20px 0;
+  color: #35d5ff;
+}
+
+.systems {
+  display: grid;
+  grid-template-columns:
+  repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #142c3e;
+  border: 1px solid #24485e;
+  padding: 22px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: #35d5ff;
+  background: #1b4055;
+}
+
+.card .emoji {
+  font-size: 35px;
+}
+
+.card h3 {
+  margin: 14px 0 8px;
+  color: #35d5ff;
+}
+
+.card p {
+  color: #c0d0dc;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#details {
+  display: none;
+  margin-top: 30px;
+  padding: 25px;
+  background: #142c3e;
+  border-radius: 12px;
+  line-height: 1.8;
+}
+
+button {
+  background: #35d5ff;
+  border: none;
+  padding: 10px 18px;
+  margin-top: 15px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #102638;
+  color: #a9c1d1;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>🧬 HUMAN 3D</h2>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#systems">Systems</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>3D HUMAN ANATOMY</h1>
+  <p>
+    Explore the Human Body in 3D<br>
+    Learn 12 Body Systems and Their Structures
+  </p>
+</section>
+
+<div class="container">
+
+<h2 class="section-title" id="systems">
+  Explore 12 Human Body Systems
+</h2>
+
+<div class="systems" id="systemCards"></div>
+
+<div id="details">
+  <h2 id="systemName"></h2>
+  <p id="systemInfo"></p>
+  <button onclick="closeDetails()">Close</button>
+</div>
+
+</div>
+
+<footer id="about">
+  3D Human Anatomy Learning Website
+  <br><br>
+  Tamil + English Medical Learning
+</footer>
+
+<script>
+
+const systems = [
+["🧴","Integumentary System","Skin, Hair, Nails","Protects the body."],
+["🦴","Skeletal System","Bones, Joints","Supports and protects the body."],
+["💪","Muscular System","Muscles","Helps body movement."],
+["🧠","Nervous System","Brain, Spinal Cord, Nerves","Controls body activities."],
+["🧬","Endocrine System","Pituitary, Thyroid, Adrenal","Produces hormones."],
+["❤️","Cardiovascular System","Heart, Blood Vessels","Circulates blood."],
+["🛡️","Lymphatic and Immune System","Lymph Nodes, Spleen","Protects against infections."],
+["🫁","Respiratory System","Lungs, Trachea","Helps breathing."],
+["🍽️","Digestive System","Stomach, Liver, Intestines","Digests food."],
+["🫘","Urinary System","Kidneys, Bladder","Removes waste through urine."],
+["🧬","Reproductive System","Reproductive Organs","Enables reproduction."],
+["👁️","Special Sensory Organs","Eyes, Ears, Nose, Tongue","Detects sensory information."]
+];
+
+const cards = document.getElementById("systemCards");
+
+systems.forEach((system, index) => {
+
+  const card = document.createElement("div");
+
+  card.className = "card";
+
+  card.innerHTML = `
+    <div class="emoji">${system[0]}</div>
+    <h3>${index + 1}. ${system[1]}</h3>
+    <p><b>Organs:</b> ${system[2]}</p>
+    <p>${system[3]}</p>
+  `;
+
+  card.onclick = () => showDetails(system);
+
+  cards.appendChild(card);
+
+});
+
+function showDetails(system) {
+
+  document.getElementById("details").style.display = "block";
+
+  document.getElementById("systemName").innerText =
+    system[1];
+
+  document.getElementById("systemInfo").innerHTML =
+    "<b>Organs:</b> " + system[2] +
+    "<br><b>Function:</b> " + system[3];
+
+  document.getElementById("details").scrollIntoView({
+    behavior: "smooth"
+  });
+
+}
+
+function closeDetails() {
+  document.getElementById("details").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
+
